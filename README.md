@@ -41,7 +41,7 @@ a team in a Test-Driven manner.
 
 Put all team members' names here:
 
-    Name: Your Names Here
+    Name: Hannah Murtha, Kenneth Flowe 
     Java Version: Your Java Version Here
     Your test coverage screenshot Here
 
