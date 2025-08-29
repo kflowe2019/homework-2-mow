@@ -17,4 +17,8 @@ public class Adventurer {
     public double getHealth() {
         return health;
     }
+
+    public void takeDamage(double damage) {
+        this.health -= damage;
+    }
 }
