@@ -5,9 +5,9 @@ public class Adventurer {
     private final String name;
     private double health;
 
-    public Adventurer(String name, Double health) {
+    public Adventurer(String name, Double startingHealth) {
         this.name = name;
-        this.health = health;
+        this.health = startingHealth;
     }
 
     public String getName() {
@@ -20,5 +20,9 @@ public class Adventurer {
 
     public void takeDamage(double damage) {
         this.health -= damage;
+    }
+
+    public void fight(Creature creature) {
+        creature.takeDamage(2.0); // does 2 damage
     }
 }
