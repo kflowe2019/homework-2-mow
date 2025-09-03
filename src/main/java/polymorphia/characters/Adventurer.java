@@ -25,4 +25,8 @@ public class Adventurer {
     public void fight(Creature creature) {
         creature.takeDamage(2.0); // does 2 damage
     }
+
+    public boolean isAlive() {
+        return health > 0;
+    }
 }
