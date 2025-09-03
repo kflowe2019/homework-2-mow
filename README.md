@@ -3,7 +3,7 @@
 
 This sequence of homework assignments is designed to 
 give you practice in OO design and implementation using
-the four pillars of OO:
+the four pillars of OO :
 
 * Abstraction
 * Polymorphism
