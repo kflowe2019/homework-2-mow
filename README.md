@@ -41,8 +41,8 @@ a team in a Test-Driven manner.
 
 Put all team members' names here:
 
-    Name: Your Names Here
-    Java Version: Your Java Version Here
+    Name: Hannah Murtha, Kenneth Flowe 
+    Java Version: 24.0.2
     Your test coverage screenshot Here
 
 For all code submissions, the following will be required:
