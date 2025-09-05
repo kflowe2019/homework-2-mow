@@ -2,7 +2,7 @@ package polymorphia.characters;
 
 
 public class Polymorphia {
-    double def_health = 5.0;
+    double def_health = 5.0 ;
     private final Maze maze = new Maze();
     private final Adventurer adventurer = new Adventurer("Bilbo", def_health);
     private final Creature   creature   = new Creature("Ogre",  def_health);
