@@ -3,51 +3,64 @@ package polymorphia.characters;
 public class Room {
     private final String name;
     private final java.util.List<Room> neighbors = new java.util.ArrayList<>();
-    private Adventurer adventurer;   // at most one
-    private Creature creature;       // at most one
+    private Adventurer adventurer;
+    private Creature creature;
 
-    Room(String name) { this.name = name; }
+    public Room(String name) { this.name = name; }
 
-    void addNeighbor(Room room){
-        if(room != null && neighbors.contains(room) && room != this){
+    // add once, no self-links
+    public void addNeighbor(Room room) {
+        if (room != null && room != this && !neighbors.contains(room)) {
             neighbors.add(room);
         }
     }
 
-    java.util.List<Room> neighbors() {
-        return neighbors;
+    public java.util.List<Room> neighbors() { return neighbors; }
+
+    public boolean hasAdventurer() {
+        return adventurer != null && adventurer.isAlive();
+    }
+    public boolean hasCreature()   {
+        return creature != null && creature.isAlive();
     }
 
-    boolean has_adventurer(){
-        return (adventurer != null && adventurer.isAlive());
-    }
-
-    boolean has_creature(){
-        return (creature != null && creature.isAlive());
-    }
-
-    void enter_adventurer(Adventurer adv){
+    public void enter(Adventurer adv) {
         this.adventurer = adv;
     }
-
-    void enter_Creature(Creature cre){
-        this.creature = cre;
+    public void enter(Creature cre) {
+        this.creature   = cre;
     }
 
-    Adventurer getAdventurer() {
+    public void leaveAdventurer() {
+        this.adventurer = null;
+    }
+    public void leaveCreature(){
+        this.creature   = null;
+    }
+
+    public Adventurer getAdventurer() {
         return adventurer;
-
     }
-
-    Creature getCreature()     {
+    public Creature getCreature(){
         return creature;
     }
 
-    Room Random_neighbor(java.util.Random rand){
-        if(neighbors.isEmpty()) {
-            return this;
-        }
+    public Room randomNeighbor(java.util.Random rand) {
+        if (neighbors.isEmpty()) return this;
         return neighbors.get(rand.nextInt(neighbors.size()));
+    }
 
+    // Pretty printing
+    public String printLine() {
+        StringBuilder sb = new StringBuilder(name).append(":\n");
+        if (hasAdventurer()) {
+            sb.append("Adventurer ").append(adventurer.getName())
+                    .append("(health: ").append(adventurer.getHealth()).append(") is here\n");
+        }
+        if (hasCreature()) {
+            sb.append("Creature ").append(creature.getName())
+                    .append("(health: ").append(creature.getHealth()).append(") is here\n");
+        }
+        return sb.toString();
     }
 }
