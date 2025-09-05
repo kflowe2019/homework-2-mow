@@ -1,6 +1,7 @@
 package polymorphia;
 
 import org.junit.jupiter.api.Test;
+import polymorphia.characters.Die;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

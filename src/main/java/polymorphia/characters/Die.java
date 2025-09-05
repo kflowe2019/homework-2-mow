@@ -1,4 +1,4 @@
-package polymorphia;
+package polymorphia.characters;
 
 import java.util.Random;
 
