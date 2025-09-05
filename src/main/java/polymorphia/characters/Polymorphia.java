@@ -23,7 +23,7 @@ public class Polymorphia {
     }
 
     /** one turn; return true when the game is over after this turn */
-    public boolean step() {
+    public boolean step(){
         turn++;
 
         Room aRoom = roomOf(adventurer);
@@ -55,7 +55,7 @@ public class Polymorphia {
             adventurer.takeDamage(0.25);
         }
 
-        return !(adventurer.isAlive() && creature.isAlive()) ;
+        return  !(adventurer.isAlive() && creature.isAlive());
     }
 
 
