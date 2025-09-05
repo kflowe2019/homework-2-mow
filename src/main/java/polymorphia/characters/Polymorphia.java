@@ -55,7 +55,7 @@ public class Polymorphia {
             adventurer.takeDamage(0.25);
         }
 
-        return !(adventurer.isAlive() && creature.isAlive());
+        return !(adventurer.isAlive() && creature.isAlive()) ;
     }
 
 
